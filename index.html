@@ -10,31 +10,50 @@
 <body>
   <header class="site-header">
     <a class="artist-name" href="index.html">Seungyeon Baek</a>
-    <a class="contact-link" href="pages/contact.html">contact</a>
   </header>
 
   <nav class="index-nav" aria-label="Main navigation">
     <ul>
+
+<!-- WORKS -->
       <li class="nav-item">
         <button class="nav-toggle" aria-expanded="false" aria-controls="works-submenu">
-          works <span class="toggle-mark">▶</span>
+          works <span class="toggle-mark"></span>
         </button>
         <ul class="submenu" id="works-submenu">
-          <li><a href="pages/paintings.html">paintings</a>
-            <ul class="year-list">
-              <li><a href="pages/paintings.html#2026">2026</a></li>
-              <li><a href="pages/paintings.html#2025">2025</a></li>
-              <li><a href="pages/paintings.html#2024">2024</a></li>
-              <li><a href="pages/paintings.html#2023">2023</a></li>
-            </ul>
-          </li>
-          <li><a href="pages/zines.html">zines / books</a></li>
-          <li><a href="pages/videos.html">videos</a></li>
+
+<!--PAINTINGS,BOOKS,VIDEOS-->
+ <li>
+  <a href="pages/paintings.html">paintings</a>
+  <ul class="year-list">
+    <li><a href="pages/paintings.html#2026">2026</a></li>
+    <li><a href="pages/paintings.html#2025">2025</a></li>
+    <li><a href="pages/paintings.html#2024">2024</a></li>
+    <li><a href="pages/paintings.html#2023">2023</a></li>
+  </ul>
+</li>
+
+<li>
+  <a href="pages/zines.html">books</a>
+  <ul class="year-list">
+    <li><a href="pages/zines.html#2026">2026</a></li>
+    <li><a href="pages/zines.html#2025">2025</a></li>
+    <li><a href="pages/zines.html#2024">2024</a></li>
+  </ul>
+</li>
+
+<li>
+  <a href="pages/videos.html">videos</a>
+  <ul class="year-list">
+    <li><a href="pages/videos.html#2026">2026</a></li>
+  </ul>
+</li>
+
         </ul>
       </li>
       <li class="nav-item">
         <button class="nav-toggle" aria-expanded="false" aria-controls="texts-submenu">
-          texts <span class="toggle-mark">▶</span>
+          texts <span class="toggle-mark"></span>
         </button>
         <ul class="submenu" id="texts-submenu">
           <li><a href="pages/statement.html">statement</a></li>
@@ -44,13 +63,16 @@
       </li>
       <li><a href="pages/drawings.html">drawings</a></li>
       <li><a href="pages/cv.html">cv</a></li>
+      <li class="contact-item">
+        <a href="pages/contact/contact.html">contact</a>
+        </li>
     </ul>
   </nav>
 
   <main class="home">
     <figure class="featured-work">
       <img src="works/카레닌의 시간.png" alt="Representative painting by Seungyeon Baek"
-           onerror="this.onerror=null;this.src='카레닌의 시간.png';" />
+           onerror="this.onerror=null;this.src='karenin time.png';" />
       <figcaption>
         <span><카레닌의 시간></span>
         <span>2026</span>
