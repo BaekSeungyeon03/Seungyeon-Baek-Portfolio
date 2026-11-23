@@ -151,35 +151,51 @@ button {
   align-items: center;
 }
 
-/* 대표 작품 이미지 */
+
+
+
+
+/* 대표 작품 전체: 화면 중앙 정렬 */
 .featured-work {
-  position: relative;
-  width: min(62vw, 900px);
-  margin: 0;
+  width: min(48vw, 900px);
+  margin: 0 auto;
+
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
 }
 
+/* 작품 이미지 */
 .featured-work img {
   display: block;
   width: 100%;
-  max-height: calc(100vh - 170px);
-  object-fit: contain;
+  height: auto;
 }
 
-/* 작품 캡션 */
+/* 캡션: 이미지 오른쪽 끝 기준 */
 .featured-work figcaption {
-  position: fixed;
-  right: var(--page-padding);
-  bottom: var(--page-padding);
+  position: static;
+  width: 100%;
+  margin-top: 6px;
+
   display: flex;
   flex-direction: column;
   align-items: flex-end;
+
   text-align: right;
   font-size: 10px;
   line-height: 1.45;
 }
+
+/* 캡션 각 줄 오른쪽 정렬 */
+.featured-work figcaption span {
+  display: block;
+  text-align: right;
+}
+
+
+
+
 
 /* 작은 화면 */
 @media (max-width: 700px) {
@@ -203,10 +219,7 @@ button {
     margin-top: 8vh;
   }
 
-  .featured-work img {
-    max-height: 65vh;
-  }
-
+  
   .featured-work figcaption {
     position: static;
     margin-top: 10px;
@@ -270,6 +283,10 @@ button {
   }
 }
 
+
+
+
+
 /* Contact page */
 
 /* Contact 페이지: 화면 높이 중앙 정렬 */
@@ -314,5 +331,232 @@ button {
 @media (max-width: 700px) {
   .contact-page {
     padding: 60px 16px 60px 150px;
+  }
+}
+
+/* Contact 정보 가로 배치 */
+.contact-entry {
+  display: grid;
+  grid-template-columns: 80px 8px auto;
+  column-gap: 10px;
+  align-items: baseline;
+}
+
+/* 왼쪽 항목 이름 오른쪽 정렬 */
+.contact-label {
+  text-align: right;
+  padding-left: 0 !important;
+}
+
+/* 구분선 */
+.contact-divider {
+  text-align: center;
+  padding-left: 0 !important;
+}
+
+/* 이메일은 일반 텍스트 */
+.contact-entry .email-address {
+  padding-left: 0;
+  text-decoration: none;
+}
+
+/* 인스타그램 아이디 호버 */
+.contact-entry a[href*="instagram.com"]:hover {
+  color: #0000FF;
+  text-decoration: underline;
+}
+
+
+
+
+
+/* CV 페이지 */
+.cv-page {
+  min-height: 100vh;
+  padding: 120px 24px 100px 200px;
+  max-width: 900px;
+}
+
+.cv-page h1 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 48px;
+}
+
+.cv-section {
+  margin-bottom: 80px;
+}
+
+.cv-section h2 {
+  font-size: 12px;
+  font-weight: 400;
+  margin: 0 0 14px;
+}
+
+.cv-entry {
+  display: grid;
+  grid-template-columns: 50px 1fr;
+  gap: 8px;
+  margin: 18px;
+}
+
+/* CV 작가 기본 정보 */
+.cv-profile {
+  margin-bottom: 60px;
+}
+
+/* 작가 이름 */
+.cv-name {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 0 0 10px;
+}
+
+/* 출생연도 및 거주지 */
+.cv-birth {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.55;
+  margin-left: 36px;
+}
+
+
+@media (max-width: 700px) {
+  .cv-page {
+    padding: 150px 16px 80px;
+  }
+}
+
+/* PAINTINGS / BOOKS 연도별 섹션 */
+
+.work-year-section {
+  margin-bottom: 50px;
+}
+
+.work-year-section h2 {
+  font-size: 12px;
+  font-weight: 400;
+  margin: 0 0 14px;
+}
+
+/* STATEMENT 페이지 */
+
+.statement-page {
+  min-height: 100vh;
+  padding: 120px 24px 100px 200px;
+  max-width: 1000px;
+}
+
+/* statement 제목 */
+.statement-page h1 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 48px;
+}
+
+/* 작가노트 본문 */
+.statement-content {
+  max-width: 460px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.9;
+  overflow-wrap: break-word;
+}
+
+/* 문단 간격 */
+.statement-content p {
+  margin: 0 0 20px;
+}
+
+/* 모바일 */
+@media (max-width: 700px) {
+  .statement-page {
+    padding: 150px 16px 80px;
+  }
+
+  .statement-content {
+    max-width: 100%;
+  }
+}
+
+/* STATEMENT 작가노트 제목 */
+.statement-page h2 {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+  margin: 0 0 24px;
+}
+
+/* STATEMENT 작성 날짜 */
+.statement-content .statement-date {
+  font-size: 10px;
+  font-weight: 400;
+  color: #999;
+  text-align: right;
+  margin-top: 50px;
+}
+
+/* CRITICS 페이지 */
+
+.critics-page {
+  min-height: 100vh;
+  padding: 120px 24px 100px 200px;
+  max-width: 1000px;
+}
+
+/* critics 제목 */
+.critics-page h1 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 48px;
+}
+
+/* 비평문 제목 */
+.critics-entry h2 {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+  margin: 0 0 24px;
+}
+
+/* 비평문 본문 */
+.critics-content {
+  max-width: 600px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.9;
+  overflow-wrap: break-word;
+}
+
+/* 문단 간격 */
+.critics-content p {
+  margin: 0 0 20px;
+}
+
+/* 작성자 및 작성 날짜 */
+.critics-credit {
+  max-width: 680px;
+  font-size: 10px;
+  font-weight: 400;
+  color: #999;
+  text-align: right;
+  margin: 32px 0 0;
+}
+
+/* 여러 비평문 사이 간격 */
+.critics-entry {
+  margin-bottom: 100px;
+}
+
+/* 모바일 */
+@media (max-width: 700px) {
+  .critics-page {
+    padding: 150px 16px 80px;
+  }
+
+  .critics-content,
+  .critics-credit {
+    max-width: 100%;
   }
 }
