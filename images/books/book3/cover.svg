@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="700" viewBox="0 0 700 700">
+  <rect width="700" height="700" fill="#d6c9c9"/>
+  <rect x="1" y="1" width="698" height="698" fill="none" stroke="#999" stroke-width="2"/>
+  <text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="35" fill="#555">book3 cover</text>
+</svg>

@@ -646,7 +646,7 @@ button {
 
 /* 개별 노트 블록 */
 .note-block {
-  width: min(var(--note-width, 680px), 100%);
+  width: min(var(--note-width, 300px), 100%);
   margin: 0;
 }
 
@@ -684,7 +684,7 @@ button {
 
 /* 본문 문단 간격 */
 .note-content p {
-  margin: 0 0 20px;
+  margin: 0 0 40px;
 }
 
 /* 마지막 문단 아래 여백 제거 */
@@ -722,7 +722,7 @@ button {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 100px;
+  gap: 400px;
 }
 
 /* 이미지와 캡션을 하나로 묶는 블록 */
@@ -757,5 +757,330 @@ button {
 
   .paintings-year-gallery {
     gap: 70px;
+  }
+}
+
+/* ===== PAINTINGS 모아보기 페이지 (paintings.html) =====
+   - .work         : 작은 작품 한 칸 (격자 한 칸을 차지)
+   - .feature-row  : 한 줄을 사진으로 가득 채우는 큰 작품 줄
+   - .work-empty   : 빈 칸 (배치를 비울 때)
+   칸 수·간격은 아래 .paintings-grid의 --columns, --gap-x, --gap-y로 바꿔요. */
+
+.paintings-page {
+  min-height: 100vh;
+  padding: 120px 24px 100px 200px;
+}
+
+.paintings-page h1 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 60px;
+}
+
+/* 전체 격자 */
+.paintings-grid {
+  --columns: 6;     /* 한 줄에 들어가는 작은 작품 수 */
+  --gap-x: 28px;    /* 가로 간격 */
+  --gap-y: 70px;    /* 세로 간격 */
+
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  column-gap: var(--gap-x);
+  row-gap: var(--gap-y);
+  align-items: center;
+}
+
+/* 작은 작품 한 칸: 사진이 잘리지 않고 칸 안에 가운데 정렬돼요 */
+.work {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 3 / 4;
+}
+
+.work img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* 작은 작품 설명: 마우스를 올렸을 때만 사진 아래에 보여요 */
+.work figcaption {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  padding-top: 6px;
+  background: var(--background);
+  font-size: 10px;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.work:hover figcaption {
+  opacity: 1;
+}
+
+/* 빈 칸 */
+.work-empty {
+  aspect-ratio: 3 / 4;
+}
+
+/* 큰 작품 줄: 격자 한 줄 전체를 사용해요 */
+.feature-row {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gap-x);
+}
+
+/* 사진이 여러 장이어도 높이가 같아져서 줄이 사진으로 가득 차요
+   (--ratio는 main.js가 사진의 가로/세로 비율로 자동 설정해요) */
+.feature-row > figure {
+  flex: var(--ratio, 1) 1 0;
+  min-width: 0;
+  margin: 0;
+}
+
+.feature-row img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.feature-row figcaption {
+  margin-top: 8px;
+  text-align: right;
+  font-size: 10px;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+/* 작은 화면 */
+@media (max-width: 1100px) {
+  .paintings-grid {
+    --columns: 4;
+  }
+}
+
+@media (max-width: 700px) {
+  .paintings-page {
+    padding: 150px 16px 80px;
+  }
+
+  .paintings-grid {
+    --columns: 2;
+    --gap-x: 16px;
+    --gap-y: 50px;
+  }
+
+  /* 큰 작품 줄은 사진을 위아래로 쌓아요 */
+  .feature-row {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .feature-row > figure {
+    flex: none;
+    width: 100%;
+  }
+}
+
+
+/* ===== BOOKS (books.html, book1~3.html) =====
+   - .book            : 모아보기 페이지의 책 한 권 (표지는 오른쪽, 내지는 표지 바로 왼쪽)
+   - .book-detail-*   : 상세페이지 (표지 → 내지 → 설명)
+   크기·간격은 .book 안의 변수로 바꿔요. */
+
+/* ---- 모아보기 ---- */
+.books-page {
+  min-height: 100vh;
+  padding: 120px 24px 100px 200px;
+}
+
+.books-page h1 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 60px;
+}
+
+.books-list {
+  display: flex;
+  flex-direction: column;
+  gap: 500px;               /* 책과 책 사이 간격 (표지 설명이 들어갈 자리도 포함) */
+}
+
+.book {
+  --cover-width: 35%;       /* 표지 최대 폭 */
+  --cover-max-height: 88vh; /* 표지가 화면보다 길어지지 않게 */
+  --inner-width: 42%;       /* 내지 영역 폭 (3장 기준, 2장이면 그중 2/3만 사용) */
+  --inner-gap: 8px;         /* 내지 사이 간격 */
+  --cover-gap: 24px;        /* 내지와 표지 사이 간격 */
+
+  display: flex;
+  flex-direction: row-reverse;  /* HTML은 표지가 먼저, 화면에서는 표지가 오른쪽 */
+  justify-content: flex-start;  /* 오른쪽 끝에 붙여서 표지와 내지가 함께 모여요 */
+  align-items: flex-end;        /* 아래쪽 정렬: 내지 아랫선을 표지 아랫선에 맞춰요 */
+  gap: var(--cover-gap);
+}
+
+/* 표지: 사진 크기만큼만 차지해서 내지가 바로 옆에 붙어요 */
+.book-cover {
+  position: relative;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: var(--cover-width);
+  margin: 0;
+}
+
+.book-cover a {
+  display: block;
+}
+
+.book-cover img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: var(--cover-max-height);
+}
+
+.book-cover figcaption,
+.book-detail-cover figcaption {
+  margin-top: 8px;
+  text-align: right;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+/* 모아보기에서는 설명이 표지 아래로 떨어져서 내지 정렬에 영향을 주지 않아요 */
+.book-cover figcaption {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+}
+
+/* 내지: 원본 비율 그대로, 아래쪽 정렬 */
+.book-inner {
+  flex: 0 1 var(--inner-width);
+  min-width: 0;
+  display: flex;
+  justify-content: flex-end;   /* 2장일 때도 표지 쪽으로 붙어요 */
+  align-items: flex-end;
+  gap: var(--inner-gap);
+}
+
+.book-inner img {
+  display: block;
+  flex: 0 1 calc((100% - 2 * var(--inner-gap)) / 3);
+  min-width: 0;
+  height: auto;
+}
+
+/* ---- 상세페이지 ---- */
+.book-detail-page {
+  min-height: 100vh;
+  padding: 120px 24px 100px 200px;
+}
+
+.book-detail-page h1 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 60px;
+}
+
+.book-detail {
+  width: min(760px, 100%);  /* 표지·내지 전체 폭 */
+}
+
+.book-detail-cover {
+  margin: 0 0 60px;
+}
+
+.book-detail-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 내지: 3칸 격자, 원본 비율 그대로 아래로 스크롤 */
+.book-pages {
+  --inner-gap: 8px;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--inner-gap);
+  align-items: start;
+}
+
+.book-pages img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 작품 설명 */
+.book-info {
+  max-width: 460px;
+  margin-top: 80px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.9;
+  overflow-wrap: break-word;
+}
+
+.book-info h2 {
+  font-size: 12px;
+  font-weight: 600;
+  margin: 0 0 24px;
+}
+
+.book-info p {
+  margin: 0 0 20px;
+}
+
+/* 중간 화면: 내지가 너무 작아지지 않게 */
+@media (max-width: 1100px) {
+  .book {
+    --cover-width: 54%;
+    --inner-width: 40%;
+  }
+}
+
+/* 작은 화면: 표지가 위, 내지가 아래 */
+@media (max-width: 700px) {
+  .books-page,
+  .book-detail-page {
+    padding: 150px 16px 80px;
+  }
+
+  .books-list {
+    gap: 100px;
+  }
+
+  .book {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .book-cover {
+    max-width: 100%;
+  }
+
+  .book-cover figcaption {
+    position: static;
+  }
+
+  .book-inner {
+    flex: none;
+    justify-content: flex-start;
   }
 }

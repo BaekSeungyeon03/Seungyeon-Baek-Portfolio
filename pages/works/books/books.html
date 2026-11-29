@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -7,10 +6,8 @@
 
   <title>🍄 Seungyeon Baek - books</title>
 
-  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../../css/style.css">
 </head>
-
-
 
 <body>
 
@@ -22,73 +19,96 @@
   </header>
 
   <!-- INDEX MENU -->
-  <nav class="index-nav" aria-label="Main navigation">
-    <ul>
+  <nav class="index-nav" aria-label="Main navigation"></nav>
 
-      <!-- WORKS -->
-      <li class="nav-item">
-        <div class="nav-toggle">
-          <a href="../../works/works.html">works</a>
-          <span class="toggle-mark"></span>
-        </div>
+  <!-- BOOKS -->
+  <main class="books-page">
 
-        <ul class="submenu" id="works-submenu">
+    <h1>books</h1>
 
-          <!-- PAINTINGS -->
-          <li>
-            <a href="../../works/paintings/paintings.html">paintings</a>
-            <ul class="year-list">
-              <li><a href="../../works/paintings/paintings.html#2026">2026</a></li>
-              <li><a href="../../works/paintings/paintings.html#2025">2025</a></li>
-              <li><a href="../../works/paintings/paintings.html#2024">2024</a></li>
-            </ul>
-          </li>
+    <div class="books-list">
 
-          <!-- BOOKS -->
-          <li>
-            <a href="../../works/books/books.html">books</a>
-            <ul class="year-list">
-              <li><a href="../../works/books/books.html#2026">2026</a></li>
-              <li><a href="../../works/books/books.html#2025">2025</a></li>
-              <li><a href="../../works/books/books.html#2024">2024</a></li>
-            </ul>
-          </li>
+    <!-- ════════════ 책 추가·수정 방법 ════════════
+         · 책 한 권 = 아래의 <article class="book"> 블록 하나예요. 순서를 바꾸려면 블록을 통째로 위아래로 옮기세요.
+         · 새 책을 추가하려면 블록을 복사해서 이미지 주소·설명을 바꾸고, 상세페이지 파일(book1.html)도 복사해 이름을 바꿔 주세요.
+         · 표지를 누르면 href에 적은 상세페이지로 이동해요.
+         · 왼쪽 내지 3장은 상세페이지에 있는 내지 중 보여주고 싶은 3장을 골라 넣으면 돼요.
+         · 크기·간격은 css/style.css의 "BOOKS" 구역에서 바꿔요.
+    -->
 
-        </ul>
-      </li>
+    <!-- ───────── 책 블록: book1 ───────── -->
+    <article class="book">
 
-      <!-- TEXTS -->
-      <li class="nav-item">
-        <div class="nav-toggle">
-          <a href="../../texts/texts.html">texts</a>
-          <span class="toggle-mark"></span>
-        </div>
+      <!-- 표지 (오른쪽, 크게) — 누르면 상세페이지로 이동 -->
+      <figure class="book-cover">
+        <a href="book1.html">
+          <img src="https://d2w9rnfcy7mm78.cloudfront.net/53432574/original_cd0b5da2a2365373ec625eb685fb0954.png?1795920717?bc=0" alt="book1 표지">
+        </a>
+        <figcaption>거랑산巨浪山, 2025, 몽블랑, 문켄 퓨어지에 디지털 인쇄, 27.2 x 20.8 cm, 51p</figcaption>
+      </figure>
 
-        <ul class="submenu" id="texts-submenu">
-          <li><a href="../../texts/statement/statement.html">statement</a></li>
-          <li><a href="../../texts/critics/critics.html">critics</a></li>
-          <li><a href="../../texts/notes/notes.html">notes</a></li>
-        </ul>
-      </li>
+      <!-- 내지 3장 -->
+      <div class="book-inner">
+        <img src="https://d2w9rnfcy7mm78.cloudfront.net/53432741/original_508af7c0c2ba135aaf14be46dfc422e3.png?1795921297?bc=0" alt="book1 내지 1" loading="lazy">
+        
+        <img src="https://d2w9rnfcy7mm78.cloudfront.net/53432706/original_367e5e223d90df3c5da52a4455501bf2.png?1795921216?bc=0" alt="book1 내지 3" loading="lazy">
 
-      <!-- DRAWINGS -->
-      <li>
-        <a href="../../drawings/drawings.html">drawings</a>
-      </li>
+        <img src="https://d2w9rnfcy7mm78.cloudfront.net/53432677/original_c394baa4d660fffef246e8252d0d6145.png?1795921112?bc=0" alt="book1 내지 2" loading="lazy">
+      </div>
 
-      <!-- CV -->
-      <li class="cv-item">
-        <a href="../../cv/cv.html">cv</a>
-      </li>
+    </article>
 
-      <!-- CONTACT -->
-      <li class="contact-item">
-        <a href="../../contact/contact.html">contact</a>
-      </li>
+    <!-- ───────── 책 블록: book2 ───────── -->
+    <article class="book">
 
-    </ul>
-  </nav>
+      <!-- 표지 (오른쪽, 크게) — 누르면 상세페이지로 이동 -->
+      <figure class="book-cover">
+        <a href="book2.html">
+          <img src="https://d2w9rnfcy7mm78.cloudfront.net/53442137/original_23e7ac1304143cc12f0eda44052905b1.png?1795962910?bc=0" alt="book2 표지">
+        </a>
+        <figcaption>뒤척임, 2024, 머메이드지에 실크스크린, 13 x 20 cm, 18p</figcaption>
+      </figure>
 
+      <!-- 내지 3장 (왼쪽, 정방형으로 작게) -->
+      <div class="book-inner">
+
+        <img src="https://d2w9rnfcy7mm78.cloudfront.net/53442945/original_40c795e15383144bd76704b00cd65f3d.jpg?1795965231?bc=0" alt="book2 내지 1" loading="lazy">
+
+        <img src="https://d2w9rnfcy7mm78.cloudfront.net/53442944/original_87d201afac1b6d52e76dbeaebbb09e6b.jpg?1795965231?bc=0" loading="lazy">
+
+        <img src="https://d2w9rnfcy7mm78.cloudfront.net/53442943/original_c30bf9b041e4791c7f6eefef62491f1b.jpg?1795965231?bc=0" loading="lazy">
+
+        
+
+      </div>
+
+    </article>
+
+    <!-- ───────── 책 블록: book3 ───────── -->
+    <article class="book">
+
+      <!-- 표지 (오른쪽, 크게) — 누르면 상세페이지로 이동 -->
+      <figure class="book-cover">
+        <a href="book3.html">
+          <img src="https://d2w9rnfcy7mm78.cloudfront.net/53442294/original_2b0752c91ebb5b7f97a934062960ea86.jpg?1795963385?bc=0" alt="book3 표지">
+        </a>
+        <figcaption>돌, 꿈, 집, 2025, OA팬시페이퍼에 디지털 인쇄, 14 x 11 cm, 22p</figcaption>
+      </figure>
+
+      <!-- 내지 3장 (왼쪽, 정방형으로 작게) -->
+      <div class="book-inner">
+
+        <img src="https://d2w9rnfcy7mm78.cloudfront.net/53442357/original_2302e789327c90d367a6cef4a9d13a2f.png?1795963585?bc=0" alt="book3 내지 1" loading="lazy">
+
+        <img src="https://d2w9rnfcy7mm78.cloudfront.net/53442356/original_d72ea75e79a197225e394eecb4f78dab.png?1795963585?bc=0" alt="book3 내지 2" loading="lazy">
+        
+      </div>
+
+    </article>
+
+    </div>
+
+  </main>
 
   <script src="../../../js/main.js"></script>
 
